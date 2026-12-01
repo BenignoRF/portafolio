@@ -1,0 +1,82 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seguridad y mantenimiento de WordPress: qué revisar al actualizar | BenignoRF</title>
+  <meta name="description" content="Cómo preparar una actualización de WordPress con respaldo de archivos y base de datos, revisión de compatibilidad y pruebas de formularios y funciones del negocio.">
+  <link rel="icon" href="{% static 'images/brand-favicon.png' %}" type="image/png">
+  <link rel="stylesheet" href="{% static 'css/posts.css' %}?v=20261125">
+</head>
+<body class="post-page">
+  <header class="post-header">
+    <a class="post-brand" href="./" aria-label="Benigno Ranilla, inicio"><img src="{% static 'images/brand-logo.png' %}" alt="" width="64" height="40"><span>Benigno Ranilla<small>Tecnología para tu negocio</small></span></a>
+    <a class="post-back" href="posts.html">Todos los posts</a>
+  </header>
+  <main class="post-shell">
+    <article>
+      <header class="post-hero">
+        <div class="post-meta"><span class="post-tag">WordPress</span><span>Guía práctica</span><span>·</span><span>5 min de lectura</span></div>
+        <h1>Seguridad y mantenimiento de WordPress: <em>qué revisar al actualizar</em></h1>
+        <p class="post-lead">Un aviso de actualización resuelto es solo una parte del trabajo. Prepara el respaldo, revisa la compatibilidad y comprueba que tus clientes todavía pueden usar la web.</p>
+        <div class="post-byline">Por Benigno Ranilla <span>·</span><time datetime="2026-12-01">1 de diciembre de 2026</time></div>
+      </header>
+      <div class="post-layout">
+        <aside class="post-toc" aria-label="Índice del artículo"><strong>En esta guía</strong><nav>
+          <a href="#noticia">La actualización de seguridad</a><a href="#respaldo">Prepara el respaldo</a><a href="#compatibilidad">Revisa la compatibilidad</a><a href="#pruebas">Define qué comprobar</a><a href="#actualizacion">Actualiza y verifica</a><a href="#ejemplo">Ejemplo ilustrativo</a><a href="#rutina">Mantén un registro</a><a href="#fuentes">Fuentes oficiales</a>
+        </nav></aside>
+        <div class="post-prose">
+          <p>Si tu web recibe consultas, reservas o pedidos, su mantenimiento forma parte de la operación del negocio. Conviene asignar un responsable y dejar claro cómo comprobará el resultado de cada cambio.</p>
+          <section id="noticia"><span class="post-step">La noticia</span><h2>WordPress publicó una actualización de seguridad</h2>
+            <p>El 18 de noviembre de 2026, WordPress publicó la versión 7.1.5 con correcciones de seguridad. El <a href="https://wordpress.org/news/2026/11/wordpress-7-1-5-release/" target="_blank" rel="noopener">anuncio oficial</a> recomienda actualizar de inmediato. Revisa la actualización aplicable a tu instalación y organiza su atención sin dejarla pendiente indefinidamente.</p>
+            <p>Al consultar las fuentes el 1 de diciembre, WordPress también anunciaba 7.2 RC3, una versión candidata para pruebas. Su <a href="https://wordpress.org/news/2026/11/wordpress-7-2-release-candidate-3/" target="_blank" rel="noopener">aviso de lanzamiento</a> indica que sigue en desarrollo y que no debe instalarse en sitios de producción. La fecha prevista para 7.2 era el 8 de diciembre; una previsión no equivale a un lanzamiento confirmado.</p>
+            <div class="post-note"><strong>Comprueba la información al actuar</strong><p>Las versiones cambian. Consulta los avisos oficiales y el panel de tu sitio antes de decidir qué instalar. Una versión de pruebas no sustituye la atención de una corrección de seguridad.</p></div>
+          </section>
+          <section id="respaldo"><h2>Prepara un respaldo que permita restaurar</h2>
+            <p>La documentación de WordPress distingue dos partes: <strong>archivos y base de datos</strong>. Necesitas ambas para restaurar un sitio típico. Descargar la carpeta del sitio no suele incluir la base de datos; esta se almacena por separado. Consulta el <a href="https://developer.wordpress.org/advanced-administration/security/backup/" target="_blank" rel="noopener">manual oficial de respaldos</a>.</p>
+            <p>Antes del cambio, confirma cuándo se creó la copia, qué incluye, dónde se guarda y quién puede restaurarla. En una tienda, anota también cómo tratarás los pedidos que entren después de esa copia: recuperar un estado anterior puede dejar fuera información reciente.</p>
+            <p>Una prueba de restauración debe hacerse en un entorno separado, sin sobrescribir la web activa. Si necesitas apoyo del alojamiento, confirma el procedimiento antes de depender de él.</p>
+          </section>
+          <section id="compatibilidad"><h2>Revisa plugins y temas antes de elegir el orden</h2>
+            <p>WordPress recomienda comprobar que los plugins y temas sean compatibles con la versión que vas a instalar. Su <a href="https://wordpress.org/documentation/article/updating-wordpress/" target="_blank" rel="noopener">guía de actualización</a> aclara que no existe un único orden válido para todas las webs: algunas extensiones necesitan actualizarse primero y otras requieren una versión más nueva de WordPress. Revisa las notas de cada proveedor.</p>
+            <p>Identifica especialmente las piezas que sostienen tus procesos: formulario, tienda, reservas o conexión con otra herramienta. Si existe un entorno de pruebas, úsalo para observar esos recorridos antes de trasladar el cambio a producción. La prueba no debe convertirse en una demora indefinida de las correcciones importantes.</p>
+          </section>
+          <section id="pruebas"><h2>Define qué significa que la web funciona</h2>
+            <p>En BenignoRF proponemos preparar una lista breve antes de actualizar. Así puedes comparar el mismo recorrido antes y después:</p>
+            <ul>
+              <li><strong>Navegación:</strong> abre la portada, una página de servicio y el menú desde un celular.</li>
+              <li><strong>Consulta:</strong> envía un formulario con datos ficticios y confirma tanto el mensaje mostrado como su recepción.</li>
+              <li><strong>Acceso:</strong> comprueba que la persona responsable puede entrar y editar un contenido de prueba.</li>
+              <li><strong>Venta o reserva:</strong> si corresponde, utiliza el modo de pruebas del proveedor; evita generar cargos o reservas reales durante el ensayo.</li>
+            </ul>
+            <p>Estos controles son una propuesta educativa. Adapta la lista a las funciones de tu sitio y registra lo que no pudiste comprobar.</p>
+          </section>
+          <section id="actualizacion"><h2>Actualiza y verifica el recorrido completo</h2>
+            <p>La documentación oficial permite iniciar la actualización desde el panel, en <strong>Escritorio → Actualizaciones</strong>. Durante el proceso puede aparecer temporalmente el modo de mantenimiento. Conserva la página abierta hasta que finalice y visita la web después para comprobar su funcionamiento.</p>
+            <p>Que el panel muestre la versión instalada no demuestra que el formulario llegue al destinatario o que una integración siga operando. Ejecuta la lista preparada y compara los resultados. Si aparece un fallo, registra qué cambió y solicita soporte con esa información. No restaures una copia antigua sin evaluar los datos nuevos que podrías perder.</p>
+          </section>
+          <section id="ejemplo"><span class="post-step">Ejemplo ilustrativo · no es un caso de cliente</span><h2>Una web que recibe solicitudes de cotización</h2>
+            <p>Imagina que un estudio de diseño usa su web para recibir cotizaciones. Antes del mantenimiento, la responsable envía una consulta ficticia y comprueba que llega al correo del equipo.</p>
+            <p>Después de actualizar, la portada carga y el formulario muestra una confirmación, pero el correo de prueba no llega. La responsable registra la hora, la página utilizada y la diferencia observada. La tarea queda abierta hasta revisar la entrega del mensaje o confirmar el registro en el sistema que recibe las solicitudes.</p>
+            <p>El criterio de cierre es recuperar el recorrido comprobable de la consulta. Este ejemplo no atribuye el fallo a un plugin concreto ni afirma que una actualización produzca siempre ese problema.</p>
+          </section>
+          <section id="rutina"><h2>Deja un registro para la siguiente revisión</h2>
+            <p>Anota la fecha, el responsable, las versiones anteriores y nuevas, el respaldo utilizado y las pruebas realizadas. Separa los resultados correctos de las incidencias y asigna una próxima acción a cada pendiente.</p>
+            <p>La frecuencia de revisión depende de la actividad de tu web y de los avisos de sus proveedores. Las actualizaciones de seguridad necesitan atención prioritaria; las revisiones programadas ayudan a que el resto del mantenimiento tenga continuidad.</p>
+          </section>
+          <section id="fuentes"><h2>Fuentes oficiales</h2><ul>
+            <li><a href="https://wordpress.org/news/2026/11/wordpress-7-1-5-release/" target="_blank" rel="noopener">WordPress 7.1.5: actualización de seguridad del 18 de noviembre de 2026</a>.</li>
+            <li><a href="https://wordpress.org/news/2026/11/wordpress-7-2-release-candidate-3/" target="_blank" rel="noopener">WordPress 7.2 RC3: versión para pruebas</a>.</li>
+            <li><a href="https://wordpress.org/documentation/article/updating-wordpress/" target="_blank" rel="noopener">Documentación: actualizar WordPress</a>.</li>
+            <li><a href="https://developer.wordpress.org/advanced-administration/security/backup/" target="_blank" rel="noopener">Documentación: respaldos de WordPress</a>.</li>
+          </ul><p>Fuentes consultadas el 1 de diciembre de 2026. La lista de comprobaciones y el ejemplo son propuestas educativas de BenignoRF.</p></section>
+          <div class="post-cta"><span class="post-step">De la idea a tu operación</span><h2>¿Qué necesita seguir funcionando en tu web?</h2><p>Cuéntanos qué formularios, reservas o integraciones utiliza tu negocio para revisar el alcance de su mantenimiento.</p><a class="post-button" href="https://wa.me/51914751129" target="_blank" rel="noopener">Hablemos de tu proyecto</a></div>
+          <a class="post-back" href="posts.html">Volver a todas las publicaciones</a>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="post-footer">Benigno Ranilla · Arquitectura, desarrollo y soluciones digitales.</footer>
+</body>
+</html>
