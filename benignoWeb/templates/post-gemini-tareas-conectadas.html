@@ -1,0 +1,77 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tareas conectadas de Gemini: cómo probar un flujo útil | BenignoRF</title>
+  <meta name="description" content="Qué cambia con las tareas de Gemini, cómo comprobar disponibilidad y permisos, y cómo probar un flujo con correo y documentos sin confundir un borrador con una acción completada.">
+  <link rel="icon" href="{% static 'images/brand-favicon.png' %}" type="image/png">
+  <link rel="stylesheet" href="{% static 'css/posts.css' %}?v=20261125">
+</head>
+<body class="post-page">
+  <header class="post-header">
+    <a class="post-brand" href="./" aria-label="Benigno Ranilla, inicio"><img src="{% static 'images/brand-logo.png' %}" alt="" width="64" height="40"><span>Benigno Ranilla<small>Tecnología para tu negocio</small></span></a>
+    <a class="post-back" href="posts.html">Todos los posts</a>
+  </header>
+  <main class="post-shell">
+    <article>
+      <header class="post-hero">
+        <div class="post-meta"><span class="post-tag">IA para negocios</span><span>Guía práctica</span><span>·</span><span>5 min de lectura</span></div>
+        <h1>Tareas conectadas de Gemini: <em>cómo probar un flujo útil</em></h1>
+        <p class="post-lead">Pasar de una respuesta a un trabajo entre aplicaciones exige definir el resultado, revisar los permisos y comprobar qué quedó realmente hecho.</p>
+        <div class="post-byline">Por Benigno Ranilla <span>·</span><time datetime="2026-12-04">4 de diciembre de 2026</time></div>
+      </header>
+      <div class="post-layout">
+        <aside class="post-toc" aria-label="Índice del artículo"><strong>En esta guía</strong><nav>
+          <a href="#noticia">Qué anunció Google</a><a href="#disponibilidad">Comprueba tu cuenta</a><a href="#permisos">Revisa los permisos</a><a href="#flujo">Define una tarea</a><a href="#ejemplo">Ejemplo ilustrativo</a><a href="#verificacion">Verifica el resultado</a><a href="#repeticion">Antes de repetir el flujo</a><a href="#fuentes">Fuentes oficiales</a>
+        </nav></aside>
+        <div class="post-prose">
+          <p>Una respuesta bien escrita puede ayudarte a pensar. Una tarea conectada, además, puede trabajar con información o acciones de otras aplicaciones. Para un negocio, la diferencia útil está en obtener un resultado que se pueda revisar.</p>
+          <section id="noticia"><span class="post-step">La noticia</span><h2>De conversar a encargar una tarea</h2>
+            <p>El 17 de noviembre de 2026, Google anunció nuevas capacidades de Tasks en Gemini y una ampliación de su acceso gratuito. El <a href="https://blog.google/innovation-and-ai/products/gemini-app/tasks-in-gemini-free-new-features/" target="_blank" rel="noopener">anuncio oficial</a> describía un despliegue inicial en Estados Unidos, Japón, Corea, Canadá, Australia e India, con algunas funciones avanzadas comenzando en Estados Unidos. No equivale a disponibilidad idéntica en todos los países o cuentas.</p>
+            <p>La documentación actual describe tareas que pueden utilizar aplicaciones conectadas, como Gmail, Drive y Calendar. Algunas permiten buscar información, preparar contenido o realizar cambios. Conviene separar cada paso: consultar un correo, crear un documento y enviar una respuesta son acciones distintas.</p>
+          </section>
+          <section id="disponibilidad"><h2>Comprueba la disponibilidad antes de diseñar el flujo</h2>
+            <p>Al consultar la <a href="https://support.google.com/gemini/answer/17094507?hl=en" target="_blank" rel="noopener">ayuda de tareas de Gemini</a> el 4 de diciembre, Google exigía tener al menos 18 años, una cuenta personal y el historial activado. Esta función no estaba disponible con cuentas de trabajo o educativas. La ayuda también señalaba restricciones territoriales.</p>
+            <p>Busca la opción <strong>Task</strong> o su equivalente en tu interfaz y comprueba qué aplicaciones y acciones aparecen en tu cuenta. Si no están disponibles, puedes ensayar la misma organización con archivos ficticios aportados manualmente. No necesitas cambiar de cuenta ni trasladar datos de clientes para hacer esa primera prueba.</p>
+            <div class="post-note"><strong>Disponibilidad y límites cambian</strong><p>Consulta la documentación y los avisos de tu cuenta al actuar. Tener acceso a Gemini no demuestra que tengas habilitada cada función o integración de este artículo.</p></div>
+          </section>
+          <section id="permisos"><h2>Conecta solo lo necesario para la tarea</h2>
+            <p>Las aplicaciones conectadas permiten acceder a información y, según el servicio, realizar acciones con tu permiso. Google explica cómo administrarlas en su <a href="https://support.google.com/gemini/answer/13695044" target="_blank" rel="noopener">guía de Connected Apps</a>. Revisa qué servicio necesita realmente el flujo antes de conectarlo.</p>
+            <p>Los permisos pueden limitarse a una acción, un hilo o guardarse como preferencia, según la función. La <a href="https://support.google.com/gemini/answer/18766567?hl=en" target="_blank" rel="noopener">documentación de permisos</a> explica estas diferencias. Algunas acciones de Calendar pueden funcionar automáticamente, incluidas modificaciones e invitaciones; no asumas que cada paso siempre pedirá una confirmación nueva.</p>
+            <p>Para el primer ensayo, utiliza datos ficticios y pide únicamente lectura o borradores. No incluyas contraseñas, datos de pago ni información sensible en las instrucciones. Antes de autorizar un cambio, revisa su destinatario, alcance y efecto.</p>
+          </section>
+          <section id="flujo"><h2>Escribe el resultado y los límites</h2>
+            <p>En BenignoRF proponemos describir una tarea con cuatro elementos: fuente, resultado esperado, acciones permitidas y comprobación. Por ejemplo: revisar tres solicitudes ficticias, producir una lista de datos faltantes, redactar respuestas y detenerse antes de enviarlas.</p>
+            <p>Evita encargar «gestiona mis clientes» como primera prueba. Una petición acotada permite identificar si el problema está en la información disponible, la interpretación o el acceso a una aplicación.</p>
+          </section>
+          <section id="ejemplo"><span class="post-step">Ejemplo ilustrativo · no es un caso de cliente</span><h2>Preparar respuestas a solicitudes de una web</h2>
+            <p>Imagina que un profesional recibe consultas sobre una página web. Para ensayar, crea tres mensajes ficticios: uno pide una web corporativa sin indicar secciones, otro solicita una tienda sin precisar medios de pago y otro propone renovar un sitio existente sin compartir su dirección.</p>
+            <div class="post-note"><strong>Instrucción de prueba que puedes adaptar</strong><p>«Revisa únicamente estas tres solicitudes ficticias. Para cada una, resume lo que se pide, separa los datos confirmados de los faltantes y redacta dos preguntas de aclaración. Prepara las respuestas como borradores. No envíes correos, no crees eventos ni modifiques archivos existentes. No inventes precios, plazos ni funcionalidades. Muéstrame el resultado y dónde quedó guardado, si se creó algún archivo».</p></div>
+            <p>Si la integración necesaria está disponible, el ensayo puede apoyarse en ella; si no, aporta los mensajes como texto. En ambos casos, el objetivo de la prueba es revisar la clasificación y los borradores, sin contactar a personas reales.</p>
+            <p>Un resultado útil distinguiría «tienda solicitada» de «pasarela de pago por confirmar». Si el borrador ya promete un medio de pago o una fecha que no figuraba en la solicitud, corrige la instrucción y vuelve a revisar antes de ampliar el alcance.</p>
+          </section>
+          <section id="verificacion"><h2>Comprueba lo que quedó hecho</h2>
+            <p>Revisa las tres solicitudes originales junto con los tres resultados. ¿Falta alguna? ¿Apareció una promesa no autorizada? ¿Los datos faltantes están señalados como preguntas? Si Gemini indica que creó un documento o un borrador, abre el elemento en la aplicación correspondiente.</p>
+            <p>Distingue «texto propuesto», «borrador guardado» y «correo enviado». Son estados diferentes. Conserva una nota de los pasos que fallaron y de los que requieren intervención. Si se solicita un permiso no previsto, detén el ensayo y revisa si sigue dentro del objetivo.</p>
+          </section>
+          <section id="repeticion"><h2>Prueba una vez antes de programar</h2>
+            <p>La ayuda de Gemini contempla tareas y programaciones. Antes de repetir el flujo, comprueba que una ejecución funciona con el alcance elegido y define quién revisará los resultados. Una tarea en ejecución, pendiente de permiso o incompleta no debe registrarse como terminada.</p>
+            <p>Empieza por una entrega sencilla, como una lista de consultas por revisar. La frecuencia debe responder al trabajo del equipo y a su capacidad de supervisión. Después puedes evaluar si conviene conectar otra herramienta.</p>
+          </section>
+          <section id="fuentes"><h2>Fuentes oficiales</h2><ul>
+            <li><a href="https://blog.google/innovation-and-ai/products/gemini-app/tasks-in-gemini-free-new-features/" target="_blank" rel="noopener">Google: anuncio de nuevas capacidades de Tasks, 17 de noviembre de 2026</a>.</li>
+            <li><a href="https://support.google.com/gemini/answer/17094507?hl=en" target="_blank" rel="noopener">Ayuda de Gemini: tareas, requisitos y flujos</a>.</li>
+            <li><a href="https://support.google.com/gemini/answer/13695044" target="_blank" rel="noopener">Ayuda de Gemini: aplicaciones conectadas</a>.</li>
+            <li><a href="https://support.google.com/gemini/answer/18766567?hl=en" target="_blank" rel="noopener">Ayuda de Gemini: permisos de aplicaciones y navegador</a>.</li>
+          </ul><p>Fuentes consultadas el 4 de diciembre de 2026. El ejemplo y las instrucciones de ensayo son propuestas educativas de BenignoRF.</p></section>
+          <div class="post-cta"><span class="post-step">De la idea a tu operación</span><h2>¿Qué tarea te gustaría conectar?</h2><p>Cuéntanos qué información revisas y qué resultado necesitas para evaluar un flujo concreto en tu negocio.</p><a class="post-button" href="https://wa.me/51914751129" target="_blank" rel="noopener">Hablemos de tu proyecto</a></div>
+          <a class="post-back" href="posts.html">Volver a todas las publicaciones</a>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="post-footer">Benigno Ranilla · Arquitectura, desarrollo y soluciones digitales.</footer>
+</body>
+</html>
