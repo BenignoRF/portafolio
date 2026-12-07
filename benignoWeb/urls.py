@@ -24,6 +24,7 @@ urlpatterns = [
     path('post-ciberseguridad-emprendedores-nist.html', TemplateView.as_view(template_name='post-ciberseguridad-emprendedores-nist.html'), name='post_ciberseguridad_emprendedores'),
     path('post-wordpress-seguridad-mantenimiento.html', TemplateView.as_view(template_name='post-wordpress-seguridad-mantenimiento.html'), name='post_wordpress_seguridad_mantenimiento'),
     path('post-gemini-tareas-conectadas.html', TemplateView.as_view(template_name='post-gemini-tareas-conectadas.html'), name='post_gemini_tareas_conectadas'),
+    path('post-wordpress-reprint-copia-pruebas.html', TemplateView.as_view(template_name='post-wordpress-reprint-copia-pruebas.html'), name='post_wordpress_reprint'),
     path('posts.html', TemplateView.as_view(template_name='posts.html'), name='posts'),
     path('post-automatizar-primera-tarea.html', TemplateView.as_view(template_name='post-automatizar-primera-tarea.html'), name='post_automatizar_primera_tarea'),
     path('post-pedidos-whatsapp.html', TemplateView.as_view(template_name='post-pedidos-whatsapp.html'), name='post_pedidos_whatsapp'),

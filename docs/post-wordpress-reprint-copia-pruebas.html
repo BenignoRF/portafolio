@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reprint: prueba cambios de WordPress en una copia | BenignoRF</title>
+  <meta name="description" content="Cómo usar Reprint y WordPress Playground para ensayar cambios en una copia, revisar permisos y conexiones externas, y comprobar un formulario antes de publicar.">
+  <link rel="icon" href="static/images/brand-favicon.png" type="image/png">
+  <link rel="stylesheet" href="static/css/posts.css?v=20261125">
+</head>
+<body class="post-page">
+  <header class="post-header">
+    <a class="post-brand" href="./" aria-label="Benigno Ranilla, inicio"><img src="static/images/brand-logo.png" alt="" width="64" height="40"><span>Benigno Ranilla<small>Tecnología para tu negocio</small></span></a>
+    <a class="post-back" href="posts.html">Todos los posts</a>
+  </header>
+  <main class="post-shell">
+    <article>
+      <header class="post-hero">
+        <div class="post-meta"><span class="post-tag">WordPress</span><span>Guía práctica</span><span>·</span><span>5 min de lectura</span></div>
+        <h1>Reprint: <em>prueba cambios de WordPress en una copia</em></h1>
+        <p class="post-lead">Una copia permite ensayar un cambio y revisar su resultado antes de intervenir tu web. Aprende por dónde empezar y qué límites debes comprobar.</p>
+        <div class="post-byline">Por Benigno Ranilla <span>·</span><time datetime="2026-12-07">7 de diciembre de 2026</time></div>
+      </header>
+      <div class="post-layout">
+        <aside class="post-toc" aria-label="Índice del artículo"><strong>En esta guía</strong><nav><a href="#noticia">Qué permite Reprint</a><a href="#demo">Empieza con la demo</a><a href="#acceso">Autoriza la copia</a><a href="#limites">Revisa los límites</a><a href="#ejemplo">Ejemplo ilustrativo</a><a href="#produccion">Antes de publicar</a><a href="#fuentes">Fuentes oficiales</a></nav></aside>
+        <div class="post-prose">
+          <p>Antes de cambiar un formulario o actualizar un plugin, conviene saber qué vas a comprobar. Una copia de pruebas permite ensayar con un sitio conocido y anotar los problemas antes de intervenir la web que usan tus visitantes.</p>
+          <section id="noticia"><span class="post-step">La noticia</span><h2>Tu sitio de WordPress, en un entorno de prueba</h2>
+            <p>El 4 de noviembre de 2026, el equipo de WordPress Playground presentó el flujo para clonar una web con Reprint. Copia archivos y base de datos al navegador; editar esa copia no publica los cambios en el sitio original. Puedes consultar el <a href="https://make.wordpress.org/playground/2026/11/04/clone-your-wordpress-site-in-playground-with-reprint/" target="_blank" rel="noopener">anuncio oficial y sus instrucciones</a>.</p>
+            <p>Es una opción para explorar un diseño, revisar una actualización o reproducir un error. No necesitas instalar un servidor local para utilizar el flujo del navegador. Aun así, una prueba en Playground debe complementarse con comprobaciones en el alojamiento donde funcionará la web.</p>
+          </section>
+          <section id="demo"><h2>Empieza con la demo, sin datos de clientes</h2>
+            <p>Para conocer el proceso, el anuncio enlaza una demo pública de Field Notes en Playground que no exige cuenta ni clave de migración. Abre esa demo, inicia la copia y espera a que termine. Después cambia el título de una entrada en tu copia y comprueba el resultado.</p>
+            <p>La <a href="https://developer.wordpress.org/reprint/getting-started/try-reprint/" target="_blank" rel="noopener">guía Try Reprint</a> ofrece también un ensayo en tu computadora con terminal y PHP. Son rutas distintas: elige la que pueda mantener quien vaya a revisar las pruebas.</p>
+            <div class="post-note"><strong>Define una comprobación pequeña</strong><p>Por ejemplo: «El título nuevo aparece en mi copia y el original conserva el anterior». Guarda la dirección de cada entorno para evitar confundirlos. Este ensayo enseña el recorrido; no demuestra que todos los plugins de una web real sean compatibles.</p></div>
+          </section>
+          <section id="acceso"><h2>Copiar tu propia web requiere autorización</h2>
+            <p>Para una web que administras, instala y activa el plugin Reprint desde WordPress.org. En Playground, el recorrido descrito es <strong>New Playground → Clone a live site</strong>: introduce la dirección y comprueba el sitio. Autoriza su clave de migración en <strong>Tools → Reprint Server</strong> del sitio de origen y después inicia la copia.</p>
+            <p>La <a href="https://developer.wordpress.org/reprint/getting-started/authorize-client/" target="_blank" rel="noopener">guía de autorización</a> aclara que activar el plugin no autoriza por sí solo a un cliente. Dar acceso permite descargar archivos y base de datos, incluido contenido privado. Comparte el acceso solo con quien deba preparar esa copia.</p>
+            <p>Al terminar puedes retirar el token de migración desde Reprint Server. Revocar el acceso impide nuevas descargas con esa autorización, pero no elimina lo que ya se copió. Acuerda también quién conserva o elimina los archivos de prueba.</p>
+          </section>
+          <section id="limites"><h2>Qué debes revisar antes de probar</h2>
+            <p>El flujo del navegador documenta un límite de importación de <strong>2 GiB</strong> de archivos seleccionados y datos exportados de la base de datos, además del espacio necesario para ejecutar el sitio. Mantén la pestaña abierta durante la transferencia y espera la confirmación de guardado; cerrar o recargar pierde una copia incompleta.</p>
+            <p>El manual de <a href="https://developer.wordpress.org/reprint/understand-reprint/limitations/" target="_blank" rel="noopener">límites de Reprint</a> advierte que copiar no desconecta correo, pagos, tareas programadas ni otras conexiones externas. Revisa esas integraciones y usa destinos o modos de prueba antes de ejecutar acciones. Una copia tampoco fusiona los cambios de ambos lados: volver a importar la base de datos reemplaza los datos de la copia por los del origen.</p>
+            <div class="post-note"><strong>Una copia no sustituye tu plan de respaldo</strong><p>Conserva un respaldo y un procedimiento de recuperación independiente. Reprint no congela el sitio durante la transferencia ni produce una instantánea coordinada de todos los archivos y filas. Tampoco garantiza que cada plugin funcione en el destino.</p></div>
+            <p>El plugin distribuido en WordPress.org sirve descargas; devolver cambios al sitio requiere una configuración del servidor por parte del alojamiento. No cuentes con un botón universal para trasladar todo a producción.</p>
+          </section>
+          <section id="ejemplo"><span class="post-step">Ejemplo ilustrativo · no es un caso de cliente</span><h2>Ensayar un cambio en un formulario de consultas</h2>
+            <p>Imagina una web de servicios que quiere añadir «Tipo de proyecto» a su formulario. En BenignoRF proponemos anotar primero el comportamiento actual: qué campos aparecen, cuáles son obligatorios y qué confirmación ve la persona al completar la consulta.</p>
+            <ol><li><strong>Prepara el ensayo.</strong> Usa datos ficticios y un destino de correo de pruebas. Comprueba que no se enviarán notificaciones a clientes ni se activarán automatizaciones reales.</li><li><strong>Cambia una cosa.</strong> Añade el campo únicamente en la copia. Prueba una selección válida, el campo vacío y un texto largo en el mensaje.</li><li><strong>Revisa desde el celular.</strong> Comprueba que la etiqueta se lee, el campo se puede seleccionar y el mensaje de error explica qué falta.</li><li><strong>Anota el resultado.</strong> Separa «confirmación visible» de «consulta recibida en el destino de pruebas». Si no pudiste verificar la entrega, déjala pendiente.</li></ol>
+            <p>Un registro útil contiene fecha, entorno, cambio, pasos, resultado esperado, resultado observado y responsable de resolver cada incidencia. Evita dar por aprobado el formulario solo porque su diseño se ve bien.</p>
+          </section>
+          <section id="produccion"><h2>Del ensayo al cambio en la web pública</h2>
+            <p>Cuando la copia funciona, prepara un cambio acotado con respaldo, responsable y forma de volver al estado anterior. Valida las integraciones en un entorno adecuado del alojamiento y vuelve a recorrer el formulario después de publicar. El ensayo reduce incertidumbre; no reemplaza esa revisión final.</p>
+            <p>Si quieres ampliar la lista de comprobaciones, consulta nuestra <a href="post-wordpress-seguridad-mantenimiento.html">guía de seguridad y mantenimiento de WordPress</a>. Elige primero una mejora pequeña cuyo resultado puedas demostrar.</p>
+          </section>
+          <section id="fuentes"><h2>Fuentes oficiales</h2><ul>
+            <li><a href="https://make.wordpress.org/playground/2026/11/04/clone-your-wordpress-site-in-playground-with-reprint/" target="_blank" rel="noopener">WordPress Playground: anuncio y flujo de clonación con Reprint, 4 de noviembre de 2026</a>.</li>
+            <li><a href="https://developer.wordpress.org/reprint/understand-reprint/limitations/" target="_blank" rel="noopener">Reprint Handbook: qué no hace Reprint</a>.</li>
+            <li><a href="https://developer.wordpress.org/reprint/getting-started/authorize-client/" target="_blank" rel="noopener">Reprint Handbook: autorizar y retirar acceso al cliente</a>.</li>
+            <li><a href="https://developer.wordpress.org/reprint/getting-started/try-reprint/" target="_blank" rel="noopener">Reprint Handbook: probar la demo en tu computadora</a>.</li>
+          </ul><p>Fuentes consultadas el 7 de diciembre de 2026. El ejemplo y la lista de comprobaciones son propuestas educativas de BenignoRF; no representan un proyecto ejecutado.</p></section>
+          <div class="post-cta"><span class="post-step">De la idea a tu web</span><h2>¿Qué cambio quieres probar primero?</h2><p>Cuéntanos qué necesita tu sitio y qué recorrido usan tus visitantes para definir una prueba concreta.</p><a class="post-button" href="https://wa.me/51914751129" target="_blank" rel="noopener">Hablemos de tu proyecto</a></div>
+          <a class="post-back" href="posts.html">Volver a todas las publicaciones</a>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="post-footer">Benigno Ranilla · Arquitectura, desarrollo y soluciones digitales.</footer>
+</body>
+</html>
