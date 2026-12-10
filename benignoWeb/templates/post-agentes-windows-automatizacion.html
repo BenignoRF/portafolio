@@ -1,0 +1,73 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agentes en Windows: cómo probar una tarea entre aplicaciones | BenignoRF</title>
+  <meta name="description" content="Cómo evaluar agentes que operan aplicaciones de Windows: modalidades de Copilot Studio, requisitos, un ensayo con datos ficticios y verificación del resultado.">
+  <link rel="icon" href="{% static 'images/brand-favicon.png' %}" type="image/png">
+  <link rel="stylesheet" href="{% static 'css/posts.css' %}?v=20261125">
+</head>
+<body class="post-page">
+  <header class="post-header">
+    <a class="post-brand" href="./" aria-label="Benigno Ranilla, inicio"><img src="{% static 'images/brand-logo.png' %}" alt="" width="64" height="40"><span>Benigno Ranilla<small>Tecnología para tu negocio</small></span></a>
+    <a class="post-back" href="posts.html">Todos los posts</a>
+  </header>
+  <main class="post-shell">
+    <article>
+      <header class="post-hero">
+        <div class="post-meta"><span class="post-tag">Automatización</span><span>Guía práctica</span><span>·</span><span>5 min de lectura</span></div>
+        <h1>Agentes en Windows: <em>cómo probar una tarea entre aplicaciones</em></h1>
+        <p class="post-lead">Antes de delegar clics y escritura a un agente, define qué puede hacer, dónde se ejecutará y cómo comprobarás el resultado.</p>
+        <div class="post-byline">Por Benigno Ranilla <span>·</span><time datetime="2026-12-10">10 de diciembre de 2026</time></div>
+      </header>
+      <div class="post-layout">
+        <aside class="post-toc" aria-label="Índice del artículo"><strong>En esta guía</strong><nav><a href="#actualidad">Qué permite Computer use</a><a href="#opciones">Opciones y requisitos</a><a href="#elegir">Elige una tarea</a><a href="#ejemplo">Ejemplo ilustrativo</a><a href="#supervision">Supervisión</a><a href="#verificar">Verifica el resultado</a><a href="#fuentes">Fuentes oficiales</a></nav></aside>
+        <div class="post-prose">
+          <p>Copiar información entre una web y una aplicación puede consumir tiempo y generar errores. Un agente que opera la pantalla ofrece otra forma de abordar ese trabajo. Para evaluar si sirve en tu negocio, empieza por una tarea pequeña, con datos ficticios y un resultado que puedas revisar.</p>
+          <section id="actualidad"><span class="post-step">La actualidad</span><h2>Automatizar también desde la interfaz</h2>
+            <p>La documentación de Microsoft consultada el 10 de diciembre de 2026 describe <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/computer-use" target="_blank" rel="noopener">Computer use en Copilot Studio</a>: una herramienta con la que un agente selecciona controles, escribe y navega en un equipo Windows. Puede ayudar cuando un sistema no ofrece una API para conectarse directamente.</p>
+            <p>Este artículo se centra en esa modalidad para agentes con el entorno de ejecución estándar. Requiere activar la orquestación generativa y configurar la herramienta y su máquina. No equivale a una función incluida automáticamente en cualquier computadora con Windows o en cualquier suscripción de Copilot.</p>
+          </section>
+          <section id="opciones"><h2>Comprueba qué opción tienes disponible</h2>
+            <p>Microsoft documenta <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/configure-where-computer-use-runs" target="_blank" rel="noopener">distintas opciones de ejecución</a>. El navegador alojado permite experimentar con Edge y aplicaciones integradas de Windows, pero está en versión preliminar y no admite aplicaciones de escritorio personalizadas ni acceso a recursos empresariales. El grupo de Cloud PCs es otra opción preliminar; no hay que confundir sus capacidades de administración con las del navegador alojado.</p>
+            <p>Para una máquina propia, la guía exige registrarla y administrarla en Power Automate, instalar la versión compatible de Power Automate para escritorio y habilitar Computer use. Revisa con quien administra el entorno los requisitos, permisos, capacidad y costes antes de preparar una prueba.</p>
+            <div class="post-note"><strong>El nombre del producto no basta</strong><p>Existe además una <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/computer-use-overview" target="_blank" rel="noopener">modalidad preliminar para agentes con el entorno Microsoft Copilot</a>, que utiliza un navegador Edge en la nube y tiene un despliegue regional progresivo. Sus instrucciones y capacidades difieren. Confirma qué experiencia muestra tu cuenta; no traslades los pasos de una modalidad a otra.</p></div>
+          </section>
+          <section id="elegir"><h2>Elige un trabajo que puedas delimitar</h2>
+            <p>En BenignoRF proponemos empezar por una consulta o la preparación de un borrador. Define la aplicación, la información de entrada y el punto exacto de parada. Si ya existe una integración directa adecuada, compárala con la automatización por pantalla antes de decidir cómo resolver el proceso.</p>
+            <p>Evita una primera instrucción tan amplia como «gestiona todos mis pedidos». Una tarea más clara sería «revisa estas tres solicitudes ficticias y prepara un resumen de los datos que faltan». Es más fácil comprobar tres resultados concretos que evaluar una promesa general de autonomía.</p>
+          </section>
+          <section id="ejemplo"><span class="post-step">Ejemplo ilustrativo · no es un caso de cliente</span><h2>Preparar un resumen sin registrar pedidos reales</h2>
+            <p>Imagina una distribuidora con un portal de pruebas y una aplicación de notas. El ensayo contiene tres solicitudes: una no indica cantidad, otra omite el código del producto y otra tiene todos los campos. Ninguna pertenece a un comprador real.</p>
+            <div class="post-note"><strong>Instrucción que puedes adaptar</strong><p>«Abre únicamente el portal de pruebas y la aplicación de notas autorizados. Revisa las solicitudes DEMO-001, DEMO-002 y DEMO-003. Para cada una, copia el identificador y señala qué campos obligatorios faltan. Prepara un resumen en un documento nuevo de prueba. No completes datos por suposición, no confirmes pedidos, no envíes mensajes ni cambies registros. Si aparece una solicitud de acceso o una pantalla distinta a la prevista, detente y descríbela».</p></div>
+            <p>Sustituye las referencias por la URL y el nombre exacto de la aplicación de tu entorno. Antes de ejecutar, comprueba que esa opción de Computer use puede abrir ambas herramientas y que la cuenta solo tiene los permisos necesarios para el ensayo.</p>
+            <ol><li><strong>Prepara la referencia.</strong> Anota por separado los campos esperados de cada solicitud y el resultado correcto.</li><li><strong>Ejecuta una sola vez.</strong> Observa dónde se detiene y qué información entrega. No encadenes reintentos sin revisar el estado.</li><li><strong>Abre el resultado.</strong> Comprueba que existe el documento y que contiene tres identificadores sin datos inventados.</li><li><strong>Busca efectos inesperados.</strong> Revisa que los registros originales mantengan su estado y que no se haya enviado una notificación.</li></ol>
+          </section>
+          <section id="supervision"><h2>La supervisión necesita controles concretos</h2>
+            <p>La <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/faqs-computer-use" target="_blank" rel="noopener">FAQ oficial</a> advierte que la fiabilidad cambia según la tarea, la aplicación y las esperas de carga. También explica que una solicitud de aclaración humana puede no activarse cuando una persona esperaría una pausa. No la uses como garantía de que el agente siempre pedirá permiso.</p>
+            <p>Microsoft recomienda entornos aislados, permisos limitados y validación ante instrucciones maliciosas en el contenido de una pantalla. Para el ensayo, separa claramente la instrucción del responsable y los textos que el agente solo debe consultar. Una nota dentro de un pedido no debe ampliar el trabajo autorizado.</p>
+            <p>Define una persona que revise el resumen y resuelva excepciones. Si el agente muestra una pantalla de error, un dato ambiguo o un posible duplicado, conserva la evidencia y decide el siguiente paso antes de volver a ejecutar.</p>
+          </section>
+          <section id="verificar"><h2>«En curso» y «terminado» son estados diferentes</h2>
+            <p>La <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/troubleshooting-computer-use" target="_blank" rel="noopener">guía de limitaciones</a> señala que la actividad puede seguir indicando «In progress» aunque la sesión haya acabado; recomienda revisar la transcripción. También enumera restricciones de canales: en la modalidad estándar documentada, los agentes publicados en Microsoft Copilot, incluido Copilot en Teams, no admiten Computer use.</p>
+            <p>Registra fecha, entrada utilizada, resultado esperado, resultado observado y pendiente. Mide cuántos campos fueron correctos y cuánto tiempo de revisión necesitaste. Una prueba que prepara bien el resumen pero requiere correcciones sigue aportando información; no la presentes como un proceso autónomo terminado.</p>
+            <p>Si el ensayo es consistente, evalúa con tu equipo cómo repetirlo y controlar cambios de interfaz, permisos y coste. Nuestra <a href="post-automatizar-primera-tarea.html">guía para elegir la primera automatización</a> ayuda a ordenar esa decisión.</p>
+          </section>
+          <section id="fuentes"><h2>Fuentes oficiales</h2><ul>
+            <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/computer-use" target="_blank" rel="noopener">Microsoft Learn: Computer use para web y aplicaciones de escritorio</a>.</li>
+            <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/configure-where-computer-use-runs" target="_blank" rel="noopener">Microsoft Learn: dónde se ejecuta Computer use</a>.</li>
+            <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/faqs-computer-use" target="_blank" rel="noopener">Microsoft Learn: preguntas frecuentes y supervisión humana</a>.</li>
+            <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/troubleshooting-computer-use" target="_blank" rel="noopener">Microsoft Learn: límites y comprobación de sesiones</a>.</li>
+            <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/computer-use-overview" target="_blank" rel="noopener">Microsoft Learn: modalidad Microsoft Copilot en versión preliminar</a>.</li>
+          </ul><p>Fuentes consultadas el 10 de diciembre de 2026. La disponibilidad puede cambiar. El ensayo y su instrucción son propuestas educativas de BenignoRF; no son un proyecto implementado ni una garantía de compatibilidad.</p></section>
+          <div class="post-cta"><span class="post-step">De la idea a tu operación</span><h2>¿Qué tarea repites entre aplicaciones?</h2><p>Cuéntanos el recorrido y el resultado que necesitas para evaluar una primera prueba.</p><a class="post-button" href="https://wa.me/51914751129" target="_blank" rel="noopener">Hablemos de tu proyecto</a></div>
+          <a class="post-back" href="posts.html">Volver a todas las publicaciones</a>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="post-footer">Benigno Ranilla · Arquitectura, desarrollo y soluciones digitales.</footer>
+</body>
+</html>
