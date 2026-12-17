@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitHub Copilot: cómo supervisar un cambio antes de publicarlo | BenignoRF</title>
+  <meta name="description" content="Cómo definir, revisar y comprobar cambios hechos con GitHub Copilot: un ejemplo de formulario, reglas de aprobación y verificación antes de publicar.">
+  <link rel="icon" href="static/images/brand-favicon.png" type="image/png">
+  <link rel="stylesheet" href="static/css/posts.css?v=20261125">
+</head>
+<body class="post-page">
+  <header class="post-header">
+    <a class="post-brand" href="./" aria-label="Benigno Ranilla, inicio"><img src="static/images/brand-logo.png" alt="" width="64" height="40"><span>Benigno Ranilla<small>Tecnología para tu negocio</small></span></a>
+    <a class="post-back" href="posts.html">Todos los posts</a>
+  </header>
+  <main class="post-shell">
+    <article>
+      <header class="post-hero">
+        <div class="post-meta"><span class="post-tag">Desarrollo con IA</span><span>Guía práctica</span><span>·</span><span>5 min de lectura</span></div>
+        <h1>GitHub Copilot: <em>cómo supervisar un cambio antes de publicarlo</em></h1>
+        <p class="post-lead">Define el resultado, revisa las diferencias y comprueba el recorrido del usuario antes de aceptar un cambio de código.</p>
+        <div class="post-byline">Por Benigno Ranilla <span>·</span><time datetime="2026-12-17">17 de diciembre de 2026</time></div>
+      </header>
+      <div class="post-layout">
+        <aside class="post-toc" aria-label="Índice del artículo"><strong>En esta guía</strong><nav><a href="#actualidad">Crear y revisar código</a><a href="#encargo">Define el encargo</a><a href="#ejemplo">Ejemplo ilustrativo</a><a href="#revision">Revisa el cambio</a><a href="#aprobaciones">Reglas de aprobación</a><a href="#publicacion">Verifica la publicación</a><a href="#fuentes">Fuentes oficiales</a></nav></aside>
+        <div class="post-prose">
+          <p>Un cambio puede compilar y aun así resolver el problema equivocado. Cuando una herramienta de IA ayuda a programar, el trabajo del equipo incluye definir el resultado, leer lo que cambió y comprobar cómo se comporta antes de ponerlo al alcance de los usuarios.</p>
+          <section id="actualidad"><span class="post-step">La actualidad</span><h2>Crear código y revisarlo son trabajos distintos</h2>
+            <p>La documentación de GitHub consultada el 17 de diciembre de 2026 distingue el agente en la nube, que puede preparar cambios, de Copilot code review, que analiza propuestas y deja observaciones. Un <strong>pull request</strong> es la propuesta de incorporar cambios a una rama del proyecto: permite revisar los archivos y discutirlos antes de integrarlos.</p>
+            <p>La <a href="https://docs.github.com/en/copilot/responsible-use/agents" target="_blank" rel="noopener">guía de uso responsable</a> advierte que Copilot puede omitir problemas, señalar errores inexistentes o sugerir código incorrecto e inseguro. Sus comentarios necesitan evaluación; no sustituyen la comprobación del comportamiento del producto.</p>
+          </section>
+          <section id="encargo"><h2>Escribe qué debe pasar y qué queda fuera</h2>
+            <p>GitHub recomienda <a href="https://docs.github.com/en/copilot/tutorials/cloud-agent/get-the-best-results" target="_blank" rel="noopener">tareas concretas y criterios de aceptación</a>. Incluye el problema, el resultado que esperas y los límites del cambio. Las instrucciones del repositorio pueden explicar cómo construir y probar el proyecto, además de sus convenciones.</p>
+            <p>En BenignoRF proponemos empezar con una modificación pequeña y fácil de observar. Por ejemplo, mejorar un mensaje de error tiene un alcance más claro que pedir «optimiza toda la experiencia». Identifica quién revisará el resultado y qué evidencia necesitará.</p>
+          </section>
+          <section id="ejemplo"><span class="post-step">Ejemplo ilustrativo · no es un caso de cliente</span><h2>Corregir un formulario que acepta cantidades inválidas</h2>
+            <p>Imagina una aplicación de pedidos de demostración. Su formulario permite ingresar cero unidades y muestra una confirmación. El objetivo del ensayo es rechazar esa cantidad sin alterar el cálculo de un pedido válido.</p>
+            <div class="post-note"><strong>Encargo que puedes adaptar</strong><p>«En el formulario de pedidos de la demo, rechaza cantidades menores que uno y muestra un mensaje junto al campo. Conserva el comportamiento de cantidades válidas. Revisa la validación del servidor si existe. No cambies precios, permisos ni datos reales. Incluye las comprobaciones ejecutadas y deja explícito cualquier caso que no hayas podido verificar».</p></div>
+            <p>Antes de delegar, prepara datos ficticios y anota la versión donde aparece el fallo. El responsable del proyecto debe confirmar si la regla admite solo unidades enteras o también fracciones; la IA no debe decidir una política comercial que falta.</p>
+            <ol><li><strong>Reproduce el problema.</strong> Comprueba qué sucede al ingresar cero antes del cambio.</li><li><strong>Prueba el resultado esperado.</strong> Cero y un valor negativo deben mostrar el mensaje acordado y no crear el pedido.</li><li><strong>Prueba un caso válido.</strong> Una unidad debe conservar el recorrido esperado.</li><li><strong>Revisa los bordes.</strong> Ensaya campo vacío, texto y fracciones según la regla confirmada. Comprueba también la respuesta del servidor cuando corresponda.</li></ol>
+            <p>Esta lista es una propuesta de ensayo, no una prueba ejecutada sobre un sistema de BenignoRF. Adáptala al producto y a su arquitectura.</p>
+          </section>
+          <section id="revision"><h2>Lee los archivos modificados y las comprobaciones</h2>
+            <p>La <a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/review-copilot-output" target="_blank" rel="noopener">guía para revisar la salida de Copilot</a> pide examinar el pull request antes de integrarlo. Presta especial atención a cambios en los flujos de GitHub Actions: pueden ejecutarse con permisos y acceso a secretos. La ejecución automática depende de la configuración; por defecto, los flujos no arrancan con cada cambio del agente.</p>
+            <p>Para el ejemplo, compara el alcance solicitado con los archivos editados. Si apareció una modificación en precios o permisos, pide explicar su necesidad antes de aceptarla. Un resumen convincente no reemplaza la lectura de esas diferencias.</p>
+            <p>Revisa qué pruebas se ejecutaron, contra qué versión y con qué resultado. «No pude ejecutar las pruebas» es un pendiente que debe resolverse o evaluarse; no es equivalente a «pruebas aprobadas». También importa comprobar el mensaje en el celular y que una persona pueda corregir el campo.</p>
+          </section>
+          <section id="aprobaciones"><h2>Comprueba las reglas de aprobación del repositorio</h2>
+            <p>Según la <a href="https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review" target="_blank" rel="noopener">documentación actual de Copilot code review</a>, sus revisiones no cuentan por defecto como aprobaciones requeridas. Si las aprobaciones de Copilot están habilitadas en los ajustes aplicables de repositorio, organización y empresa, una aprobación suya sí puede satisfacer esa regla. No asumas el mismo comportamiento en todos los proyectos.</p>
+            <p>Las capacidades disponibles también dependen del plan y de las políticas de la organización. Revisa los ajustes efectivos antes de diseñar el flujo del equipo. Que una plataforma permita integrar un cambio no demuestra que se haya comprobado la regla de cantidades del ejemplo.</p>
+            <div class="post-note"><strong>Define quién decide</strong><p>Acuerda qué persona verifica el comportamiento y quién autoriza la publicación. Si una sugerencia de la revisión es incorrecta, documenta el motivo para descartarla; si se aplica, vuelve a comprobar el caso afectado.</p></div>
+          </section>
+          <section id="publicacion"><h2>Cierra el trabajo con evidencia del producto</h2>
+            <p>En BenignoRF proponemos registrar cuatro estados por separado: cambio preparado, revisión terminada, comprobaciones realizadas y publicación verificada. Cada estado necesita su propia evidencia. Un pull request integrado no confirma por sí solo que el despliegue haya acabado.</p>
+            <p>Después de publicar, recorre el formulario en el entorno correcto y comprueba un rechazo y un caso válido sin utilizar datos reales. Conserva una forma de volver a la versión anterior y anota cualquier limitación. La supervisión útil conecta el código con lo que finalmente ve la persona.</p>
+            <p>Para ordenar una primera prueba de automatización, también puedes consultar nuestra <a href="post-automatizar-primera-tarea.html">guía para elegir qué automatizar primero</a>.</p>
+          </section>
+          <section id="fuentes"><h2>Fuentes oficiales</h2><ul>
+            <li><a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/review-copilot-output" target="_blank" rel="noopener">GitHub Docs: revisar cambios de Copilot y ejecuciones de Actions</a>.</li>
+            <li><a href="https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review" target="_blank" rel="noopener">GitHub Docs: Copilot code review y sus aprobaciones</a>.</li>
+            <li><a href="https://docs.github.com/en/copilot/responsible-use/agents" target="_blank" rel="noopener">GitHub Docs: capacidades y limitaciones de los agentes</a>.</li>
+            <li><a href="https://docs.github.com/en/copilot/tutorials/cloud-agent/get-the-best-results" target="_blank" rel="noopener">GitHub Docs: definir tareas e instrucciones del proyecto</a>.</li>
+          </ul><p>Fuentes consultadas el 17 de diciembre de 2026. Los ajustes y la disponibilidad pueden cambiar. El ejemplo y el flujo de revisión son propuestas educativas de BenignoRF; no representan un proyecto ejecutado.</p></section>
+          <div class="post-cta"><span class="post-step">Del cambio al resultado</span><h2>¿Cómo verificas los cambios de tu aplicación?</h2><p>Cuéntanos qué necesita tu proyecto y qué comportamiento debe conservar para evaluar un trabajo concreto.</p><a class="post-button" href="https://wa.me/51914751129" target="_blank" rel="noopener">Hablemos de tu proyecto</a></div>
+          <a class="post-back" href="posts.html">Volver a todas las publicaciones</a>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="post-footer">Benigno Ranilla · Arquitectura, desarrollo y soluciones digitales.</footer>
+</body>
+</html>
