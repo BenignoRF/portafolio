@@ -28,6 +28,7 @@ urlpatterns = [
     path('post-agentes-windows-automatizacion.html', TemplateView.as_view(template_name='post-agentes-windows-automatizacion.html'), name='post_agentes_windows'),
     path('post-github-copilot-supervision.html', TemplateView.as_view(template_name='post-github-copilot-supervision.html'), name='post_github_copilot_supervision'),
     path('post-copias-seguridad-recuperacion.html', TemplateView.as_view(template_name='post-copias-seguridad-recuperacion.html'), name='post_copias_recuperacion'),
+    path('post-formularios-accesibles.html', TemplateView.as_view(template_name='post-formularios-accesibles.html'), name='post_formularios_accesibles'),
     path('posts.html', TemplateView.as_view(template_name='posts.html'), name='posts'),
     path('post-automatizar-primera-tarea.html', TemplateView.as_view(template_name='post-automatizar-primera-tarea.html'), name='post_automatizar_primera_tarea'),
     path('post-pedidos-whatsapp.html', TemplateView.as_view(template_name='post-pedidos-whatsapp.html'), name='post_pedidos_whatsapp'),
