@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Imágenes de tu web: cómo revisar su carga sin perder claridad | BenignoRF</title>
+  <meta name="description" content="Cómo revisar tamaño, compresión y carga de imágenes de una web con un ensayo de catálogo y comprobaciones de claridad y navegación.">
+  <link rel="icon" href="static/images/brand-favicon.png" type="image/png">
+  <link rel="stylesheet" href="static/css/posts.css?v=20261125">
+</head>
+<body class="post-page">
+  <header class="post-header">
+    <a class="post-brand" href="./" aria-label="Benigno Ranilla, inicio"><img src="static/images/brand-logo.png" alt="" width="64" height="40"><span>Benigno Ranilla<small>Tecnología para tu negocio</small></span></a>
+    <a class="post-back" href="posts.html">Todos los posts</a>
+  </header>
+  <main class="post-shell">
+    <article>
+      <header class="post-hero">
+        <div class="post-meta"><span class="post-tag">Rendimiento web</span><span>Guía práctica</span><span>·</span><span>5 min de lectura</span></div>
+        <h1>Imágenes de tu web: <em>cómo revisar su carga sin perder claridad</em></h1>
+        <p class="post-lead">Compara lo que descarga el navegador con lo que necesita ver la persona antes de cambiar tu catálogo.</p>
+        <div class="post-byline">Por Benigno Ranilla <span>·</span><time datetime="2026-12-27">27 de diciembre de 2026</time></div>
+      </header>
+      <div class="post-layout">
+        <aside class="post-toc" aria-label="Índice del artículo"><strong>En esta guía</strong><nav><a href="#alcance">Define el recorrido</a><a href="#dimensiones">Tamaño y claridad</a><a href="#carga">Prioriza la carga</a><a href="#ensayo">Ensayo ilustrativo</a><a href="#publicacion">Verifica la publicación</a><a href="#fuentes">Fuentes oficiales</a></nav></aside>
+        <div class="post-prose"><p>La foto de un producto ocupa poco espacio en la pantalla, pero el archivo descargado puede ser mucho mayor de lo necesario. Antes de cambiar toda la web, conviene observar qué imágenes recibe el navegador y qué información necesita conservar el visitante.</p>
+<section id="alcance"><h2>Elige una página y un recorrido</h2><p>Como propuesta de trabajo, empieza por una ficha de producto o una página de servicios. Anota qué debe hacer la persona: reconocer el artículo, leer su descripción y encontrar cómo consultar. El objetivo es mejorar la carga conservando esas tareas, sin prometer más ventas a partir de una sola medición.</p><p>Conserva los archivos originales y una referencia de la versión publicada. Registra el dispositivo, navegador y condiciones de la prueba. Una segunda visita puede reutilizar archivos guardados por el navegador; mezclarla con una primera visita puede producir comparaciones engañosas.</p></section>
+<section id="dimensiones"><h2>Revisa tamaño visual, archivo y claridad</h2><p>La <a href="https://web.dev/learn/images/automating">guía de automatización de imágenes de web.dev</a> explica que las variantes de tamaño deben responder al lugar que ocupa la imagen y que la compresión necesita revisión visual. También describe cómo automatizar la generación de archivos derivados conservando las fuentes.</p><p>Para una miniatura de catálogo no siempre hace falta enviar la misma versión que para una vista ampliada. Solicita al responsable técnico que compruebe qué recurso se descarga en cada ancho de pantalla, además del tamaño de archivo y sus dimensiones. Cambiar el ancho mediante CSS por sí solo no reduce los bytes del archivo recibido.</p><p>Compara el resultado con el original en el tamaño de uso. Revisa textos impresos, acabados, bordes y detalles relevantes para elegir el producto. No fijes una calidad única para todo el catálogo sin observar fotografías y gráficos distintos. Anota qué detalle deja de ser legible antes de aceptar una versión más pequeña.</p></section>
+<section id="carga"><h2>No retrases todas las imágenes por igual</h2><p>Según la <a href="https://web.dev/learn/images/performance-issues">guía de rendimiento de imágenes de web.dev</a>, la carga diferida puede aplazar imágenes que aún no están cerca de la vista, pero aplicarla a imágenes visibles al inicio puede ralentizar su aparición. La misma guía explica cómo declarar ancho y alto ayuda al navegador a reservar la proporción y reducir saltos del diseño.</p><p>Como criterio de revisión, distingue la imagen principal de una galería situada más abajo. Pide comprobar la carga real antes de añadir opciones a todas por igual. Si el botón de consulta cambia de posición al aparecer una foto, registra el salto como una incidencia de uso, aunque el archivo ya pese menos.</p></section>
+<section id="ensayo"><span class="post-step">Ejemplo ilustrativo · no es un caso de cliente</span><h2>Ensaya con tres fotos ficticias de catálogo</h2><p>Imagina una demo con una imagen principal y dos detalles. El ensayo compara dos versiones de esa misma página. No se han optimizado ni medido archivos de un cliente para este artículo.</p><ol><li><strong>Guarda la referencia.</strong> Anota nombres, dimensiones y archivos solicitados en la versión inicial, junto con las condiciones de prueba.</li><li><strong>Prepara derivados.</strong> Genera versiones adecuadas al diseño manteniendo los originales. Haz el cambio en una copia de ensayo.</li><li><strong>Comprueba la descarga.</strong> Revisa en la pestaña Red del navegador qué variantes llegan realmente y cuánto transfieren. Repite en condiciones comparables.</li><li><strong>Comprueba la lectura.</strong> Observa la imagen principal y la ampliación si existe. Confirma que los detalles acordados siguen siendo útiles.</li><li><strong>Recorre la página.</strong> Prueba navegación y botón de consulta. Comprueba que las fotos no desplazan inesperadamente el contenido al cargarse.</li></ol><div class="post-note"><strong>Resultado comprobable</strong><p>Registra por separado la transferencia, la aparición visual y la posibilidad de completar la consulta. Una reducción de bytes no confirma por sí sola una mejora en todas las condiciones ni demuestra un efecto comercial.</p></div></section>
+<section id="publicacion"><h2>Publica una mejora que puedas comprobar</h2><p>Antes de reemplazar el catálogo completo, acuerda qué versión conserva la claridad necesaria. Si el cambio pasa a producción, revisa la URL pública en computadora y celular y comprueba que no haya imágenes rotas. Conserva una forma de volver a la versión anterior.</p><p>Documenta también lo que quedó fuera: otros productos, conexiones diferentes o navegadores no probados. Después puedes automatizar la preparación de nuevas imágenes con los criterios revisados. La automatización necesita una muestra representativa y una revisión de sus resultados.</p><p>Para revisar el paso siguiente del visitante, consulta nuestra <a href="post-formularios-accesibles.html">guía de formularios accesibles</a>. Cargar una foto y completar una consulta son comprobaciones distintas del mismo recorrido.</p></section>
+<section id="fuentes"><h2>Fuentes oficiales</h2><ul><li><a href="https://web.dev/learn/images/performance-issues">web.dev: problemas de rendimiento relacionados con imágenes</a>.</li><li><a href="https://web.dev/learn/images/automating">web.dev: automatizar compresión y codificación</a>.</li></ul><p>Fuentes consultadas el 27 de diciembre de 2026. Son orientaciones técnicas, no un anuncio de producto. El ensayo y los criterios de revisión son propuestas educativas de BenignoRF.</p></section>
+<div class="post-cta"><span class="post-step">Carga y claridad</span><h2>¿Qué página de tu catálogo conviene revisar?</h2><p>Cuéntanos qué necesita ver y hacer tu visitante para evaluar una mejora concreta.</p><a class="post-button" href="https://wa.me/51914751129">Hablemos de tu proyecto</a></div><a class="post-back" href="posts.html">Volver a todas las publicaciones</a>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="post-footer">Benigno Ranilla · Arquitectura, desarrollo y soluciones digitales.</footer>
+</body>
+</html>
