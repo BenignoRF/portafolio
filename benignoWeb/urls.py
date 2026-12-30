@@ -30,6 +30,7 @@ urlpatterns = [
     path('post-copias-seguridad-recuperacion.html', TemplateView.as_view(template_name='post-copias-seguridad-recuperacion.html'), name='post_copias_recuperacion'),
     path('post-formularios-accesibles.html', TemplateView.as_view(template_name='post-formularios-accesibles.html'), name='post_formularios_accesibles'),
     path('post-imagenes-web-carga.html', TemplateView.as_view(template_name='post-imagenes-web-carga.html'), name='post_imagenes_web_carga'),
+    path('post-importar-csv-sin-duplicados.html', TemplateView.as_view(template_name='post-importar-csv-sin-duplicados.html'), name='post_importar_csv'),
     path('posts.html', TemplateView.as_view(template_name='posts.html'), name='posts'),
     path('post-automatizar-primera-tarea.html', TemplateView.as_view(template_name='post-automatizar-primera-tarea.html'), name='post_automatizar_primera_tarea'),
     path('post-pedidos-whatsapp.html', TemplateView.as_view(template_name='post-pedidos-whatsapp.html'), name='post_pedidos_whatsapp'),
